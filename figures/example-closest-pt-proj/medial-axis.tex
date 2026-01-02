@@ -1,0 +1,28 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}
+  \pgfmathsetmacro{\r}{3}
+  \draw[densely dotted] (0,0) circle (\r);
+
+  \pgfmathsetmacro{\xstart}{2.5}
+  \pgfmathsetmacro{\ystart}{sqrt(\r^2 - \xstart^2)}
+
+  \pgfmathsetmacro{\ymid}{-1}
+
+  \begin{scope}[every node/.style={circle, fill=black, inner sep=1pt}]
+    \node (a) at (-\xstart, \ystart) {};
+    \node (b) at ( \xstart, \ystart) {};
+
+    \pgfmathsetmacro{\theta}{70}
+    \pgfmathsetmacro{\tout}{-\theta}
+    \pgfmathsetmacro{\tin}{180 + \theta}
+
+    \draw (a) to[out=\tout, in=180] (0, \ymid) to[out=0, in=\tin] (b);
+
+    \draw[dashed] (0, \ymid) -- (0, \r);
+
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

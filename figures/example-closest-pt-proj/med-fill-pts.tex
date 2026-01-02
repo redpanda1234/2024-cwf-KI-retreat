@@ -1,0 +1,57 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}
+  \pgfmathsetmacro{\r}{3}
+  \draw[densely dotted] (0,0) circle (\r);
+
+  \begin{scope}[every node/.style={circle, fill=black, inner sep=1pt}]
+    \node (a) at (-1.5,0) {};
+    \node (b) at (1.5,0) {};
+  \end{scope}
+  \begin{scope}[every node/.style={circle, draw=black, fill=white,
+      inner sep=1pt}]
+
+    \node (p1) at (-2.72464, 0.927354) {};
+    \node (p2) at (0.55788, -2.33789) {};
+    \node (p3) at (-0.576367, 2.08787) {};
+    \node (p4) at (-0.882232, 1.0243229) {};
+
+    \node (p5) at (1.2417, -.363437) {};
+    \node (p6) at (-.28058, -0.644988) {};
+    \node (p7) at (-1.29551, -2.57832) {};
+    \node (p8) at (1.26963, 0.72597) {};
+
+    \draw[densely dashed] (p1) -- (a);
+    \foreach \i in {2,...,8}{
+      \draw[densely dashed] (p\i) -- (p\i |- 52, 0);
+    }
+
+  \end{scope}
+
+  \draw (a) -- (b);
+
+  % distances
+
+  % p1 to a:
+  % 1.53614
+
+  % The rest:
+  % 2.33789
+  % 2.08787
+  % 1.0243229
+  % .363437
+  % 0.644988
+  % 2.57832
+  % 0.72597
+
+  % Average:
+  % sum([1.53614, 2.33789, 2.08787, 1.0243229, .363437, 0.644988, 2.57832, 0.72597])/8
+  % == 1.4123672375
+
+  % Divided by 3 to normalize radius:
+  % 0.4707890791666667
+
+
+\end{tikzpicture}
+\end{document}

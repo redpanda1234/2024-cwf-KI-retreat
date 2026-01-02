@@ -1,0 +1,76 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}
+  \pgfmathsetmacro{\r}{3}
+  \draw[densely dotted] (0,0) circle (\r);
+
+  \begin{scope}[every node/.style={circle, fill=black, inner sep=1pt}]
+    \node (a) at (-1.5,0) {};
+    \node (b) at (1.5,0) {};
+  \end{scope}
+  \begin{scope}[every node/.style={circle, draw=black, fill=white,
+      inner sep=1pt}]
+
+    \node (p1) at (-2.72464, 0.927354) {};
+    \node (p2) at (0.55788, -2.33789) {};
+    \node (p3) at (-0.576367, 2.08787) {};
+    \node (p4) at (-0.882232, 1.0243229) {};
+
+    \node (p5) at (1.2417, -.363437) {};
+    \node (p6) at (-.28058, -0.644988) {};
+    \node (p7) at (-1.29551, -2.57832) {};
+    \node (p8) at (1.26963, 0.72597) {};
+
+
+  \end{scope}
+
+  \draw[densely dashed] (p1) -- ++(-31.25:1.5);
+  % \draw (p1) circle (1.505);
+
+  \draw[densely dashed] (p2) -- ++(78.5:2);
+  % \draw (p2) circle (2.0175);
+
+  \draw[densely dashed] (p3) -- ++(260:1.8);
+  % \draw (p3) circle (1.77825);
+
+  \draw[densely dashed] (p4) -- ++(263.5:.675);
+  % \draw (p4) circle (.68);
+
+  % \draw[densely dashed] (p5) -- ++(264:.675); % on curve already
+  % \draw (p5) circle (.005);
+
+  \draw[densely dashed] (p6) -- ++(65.3:.715);
+  % \draw (p6) circle (.715);
+
+  \draw[densely dashed] (p7) -- (a);
+  % \draw (p7) circle (2.595);
+
+  \draw[densely dashed] (p8) -- (b);
+  % \draw (p8) circle (.76);
+
+  \draw (a) to[out=70, in=260] (b);
+
+
+  % Distances
+  % 1.505
+  % 2.0175
+  % 1.77825
+  % .68
+  % .005
+  % .715
+  % 2.595
+  % .76
+
+  % Average:
+  % sum([1.505, 2.0175, 1.77825, .68, .005, .715, 2.595, .76])/8
+  % == 1.25696875
+
+  % Divided by 3 to normalize radius:
+  % 0.4189895833333333
+
+
+
+
+\end{tikzpicture}
+\end{document}
