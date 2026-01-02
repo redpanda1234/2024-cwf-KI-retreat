@@ -1,0 +1,48 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}
+  \pgfmathsetmacro{\r}{2}
+  \draw[densely dotted] (0,0) circle (\r);
+
+  \begin{scope}[every node/.style={circle, fill=black, inner sep=1pt}]
+    \node (a) at (-1.5,0) {};
+    \node (b) at (1.5,0) {};
+  \end{scope}
+
+  \input{bpts.tex}
+
+  \begin{scope}[every node/.style={circle, draw=black, fill=white,
+      inner sep=.75pt, opacity=.5, fill opacity=.2}]
+
+    \foreach \i in {1,...,250}{
+      \node (p\i) at (p\i) {};
+      \draw[opacity=.2] (p\i) -- (q\i);
+    }
+
+  \end{scope}
+
+  \input{bcurve.tex}
+
+  % Distances
+
+  % 1.38435
+  % .9425
+  % .7085
+  % .0825
+  % .19825
+  % .2868
+  % 1.4625
+  % .537
+
+  % Average
+  % sum([1.38435, .9425, .7085, .0825, .19825, .2868, 1.4625, .537]) / 8
+  % == .7003
+
+  % Divided by 3 to normalize radius:
+  % 0.2334333333333333
+
+
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[border=1pt]{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}
+  \pgfmathsetmacro{\sfac}{.75}
+  \pgfmathsetmacro{\omx}{3}
+  \pgfmathsetmacro{\omy}{1}
+  \pgfmathsetmacro{\rhox}{\sfac*\omx}
+  \pgfmathsetmacro{\rhoy}{\sfac*\omy}
+
+  \coordinate (ombl) at (-\omx, -\omy);
+  \coordinate (omur) at (\omx, \omy);
+
+  \coordinate (rhobl) at (-\rhox, -\rhoy);
+  \coordinate (rhour) at (\rhox, \rhoy);
+
+  \node (rholab) at (.7*\rhox, -.7*\rhoy) {$\mathrm{supp}(\rho)$};
+  \node (omlab) at (.925*\omx, -.8*\omy) {$\Omega$};
+
+
+  \draw (ombl) rectangle (omur); \draw[densely dotted, fill=black,
+  fill opacity=.1] (rhobl) rectangle (rhour);
+
+  \coordinate (lpt) at (-\rhox, 0);
+  \coordinate (rpt) at (\rhox, 0);
+
+  \draw (lpt) -- (rpt);
+
+  \begin{scope}[every node/.style={fill=black, inner sep=1pt, circle}]
+    \node () at (lpt) {};
+    \node () at (rpt) {};
+  \end{scope}
+
+
+\end{tikzpicture}
+\end{document}

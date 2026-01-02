@@ -1,0 +1,55 @@
+\documentclass{standalone}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{tikzpicture}
+  \pgfmathsetmacro{\dx}{1}
+
+  \pgfmathsetmacro{\cdx}{\dx/2}
+  \pgfmathsetmacro{\icdx}{\cdx/2}
+  \pgfmathsetmacro{\iceps}{\cdx/4}
+  \pgfmathsetmacro{\cr}{sqrt(2)*\cdx}
+
+  \coordinate (ul) at ( -\dx,  \dx);
+  \coordinate (bl) at ( -\dx, -\dx);
+
+  \coordinate (cul) at (-\cdx,  \cdx);
+  \coordinate (cur) at ( \cdx,  \cdx);
+  \coordinate (cbl) at (-\cdx, -\cdx);
+  \coordinate (cbr) at ( \cdx, -\cdx);
+
+  \coordinate (icul) at (-\icdx-\iceps,  \icdx);
+  \coordinate (icur) at ( \icdx,  \icdx+\iceps);
+  \coordinate (icbl) at (-\icdx, -\icdx-\iceps);
+  \coordinate (icbr) at ( \icdx+\iceps, -\icdx);
+
+  \coordinate  (o) at (       0,    0);
+  \coordinate  (c) at (       0,    0);
+  \coordinate (ur) at ( 1.5*\dx,  \dx);
+  \coordinate (br) at ( 1.5*\dx, -\dx);
+  \coordinate (cr) at ( 2.5*\dx,    0);
+
+  \draw (ul) to[out=-45, in=135] (cul);
+  \draw[red] (cul)
+  to[out=-45, in=135] (icul)
+  to[out=-45, in=135] (icur)
+  to[out=-45, in=135] (icbl)
+  to[out=-45, in=135] (icbr)
+  to[out=-45, in=135] (cbr);
+  \draw (cbr)
+  to[out=-45, in=180] (br)
+  to[out=0, in=-90] (cr)
+  to[out=90, in=0] (ur)
+  to[out=180, in=45] (cur)
+  % to[out=225, in=45] (icur)
+  to[out=225, in=45] (o)
+  % to[out=225, in=45] (icbl)
+  to[out=225, in=45] (cbl)
+  to[out=225, in=45] (bl);
+
+  \draw[densely dotted] (0,0) circle (\cr);
+
+\end{tikzpicture}
+
+\end{document}

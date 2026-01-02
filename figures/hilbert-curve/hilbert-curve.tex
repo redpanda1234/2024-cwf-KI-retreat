@@ -1,0 +1,26 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{tikz}
+
+\usetikzlibrary{lindenmayersystems}
+\begin{document}
+
+\pgfdeclarelindenmayersystem{Hilbert curve}{
+  \rule{L -> +RF-LFL-FR+}
+  \rule{R -> -LF+RFR+FL-}}
+
+  \begin{tikzpicture}[scale=10]
+    \foreach \i/\ord in {1,...,4}{
+      \pgfmathsetmacro{\thisshift}{1/(2^(\i+3)) + .5*\i}
+      \pgfmathsetmacro{\thisyshift}{1/(2^(\i+3))}
+      \begin{scope}[xshift=\thisshift cm,yshift=\thisyshift cm,rotate=0, scale = 1/(2^(\i))]
+        \shadedraw [bottom color=white, top color=white, draw=black]
+        [l-system={Hilbert curve, axiom=L, order=\i, step=8pt, angle=90}]
+        lindenmayer system;
+      \end{scope}
+      \begin{scope}[xshift=.5*\i cm]
+        \draw[densely dotted] (-.02,-.02) rectangle (.3, .3);
+      \end{scope}
+
+    }
+  \end{tikzpicture}
+\end{document}

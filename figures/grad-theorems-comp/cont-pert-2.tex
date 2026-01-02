@@ -1,0 +1,117 @@
+\documentclass{standalone}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{tikzpicture}
+  \pgfmathsetmacro{\dx}{1}
+
+  \pgfmathsetmacro{\cdx}{\dx/2}
+  \pgfmathsetmacro{\icdx}{.5*\cdx}
+  \pgfmathsetmacro{\iicdx}{.35*\cdx}
+  \pgfmathsetmacro{\iiicdx}{.2*\cdx}
+  \pgfmathsetmacro{\iceps}{\cdx/2}
+  \pgfmathsetmacro{\cr}{sqrt(2)*\cdx}
+
+  \coordinate (ul) at ( -\dx,  \dx);
+  \coordinate (bl) at ( -\dx, -\dx);
+
+  \coordinate (cul) at (-\cdx,  \cdx);
+  \coordinate (cur) at ( \cdx,  \cdx);
+  \coordinate (cbl) at (-\cdx, -\cdx);
+  \coordinate (cbr) at ( \cdx, -\cdx);
+
+  \coordinate (icul) at (-\icdx,  \icdx);
+  \coordinate (icur) at ( \icdx,  \icdx);
+  \coordinate (icbl) at (-\icdx, -\icdx);
+  \coordinate (icbr) at ( \icdx, -\icdx);
+
+  \coordinate (iicul) at (-\iicdx,  \iicdx);
+  \coordinate (iicur) at ( \iicdx,  \iicdx);
+  \coordinate (iicbl) at (-\iicdx, -\iicdx);
+  \coordinate (iicbr) at ( \iicdx, -\iicdx);
+
+  \coordinate (iiicul) at (-\iiicdx,  \iiicdx);
+  \coordinate (iiicur) at ( \iiicdx,  \iiicdx);
+  \coordinate (iiicbl) at (-\iiicdx, -\iiicdx);
+  \coordinate (iiicbr) at ( \iiicdx, -\iiicdx);
+
+
+  \coordinate  (o) at (       0,    0);
+  \coordinate  (c) at (       0,    0);
+  \coordinate (ur) at ( 1.5*\dx,  \dx);
+  \coordinate (br) at ( 1.5*\dx, -\dx);
+  \coordinate (cr) at ( 2.5*\dx,    0);
+
+  % \begin{scope}[every node/.style={fill=black, circle, inner sep=1pt}]
+  %   \foreach \coord in {ul, ur, bl, br}{
+  %     \node () at (c\coord) {};
+  %     \node () at (ic\coord) {};
+  %     \node () at (iic\coord) {};
+  %     \node () at (iiic\coord) {};
+  %   }
+  % \end{scope}
+
+  \draw (ul) -- (cul);
+  \draw[red] (cul)
+  to[out=-45, in=135] (icbl)
+  to[out=-45, in=250] (iicbr)
+  to[out=70, in=-15] (iiicur)
+  to[out=165, in=90] (c)
+  ;
+
+  \draw (bl) -- (cbl);
+  \draw (cbl)
+  to[out=45, in=225] (icbr)
+  to[out=45, in=340] (iicur)
+  to[out=160, in=75] (iiicul)
+  to[out=255, in=180] (c)
+  ;
+
+  \draw (br) to[out=180, in=-45] (cbr);
+  \draw[red] (cbr)
+  to[out=135, in=-45] (icur)
+  to[out=135, in=70] (iicul)
+  to[out=250, in=165] (iiicbl)
+  to[out=-15, in=-90] (c)
+  ;
+
+  \draw (ur) to[out=180, in=45] (cur);
+  \draw (cur)
+  to[out=225, in=45] (icul)
+  to[out=225, in=160] (iicbl)
+  to[out=340, in=255] (iiicbr)
+  to[out=75, in=0] (c)
+  ;
+
+  \draw (br)
+  to[out=0, in=-90] (cr)
+  to[out=90, in=0] (ur);
+
+  % \draw (br)
+  % to[out=135, in=-45] (cbr)
+  % to[out=135, in=-45] (icur)
+  % to[out=135, in=70] (iicul)
+  % to[out=250, in=165] (iiicbl)
+  % to[out=-15, in=-90] (c)
+  % ;
+
+
+  % to[out=-45, in=135] (c)
+  % to[out=-45, in=135] (icbr)
+  % to[out=-45, in=135] (cbr)
+  % to[out=-45, in=180] (br)
+  % to[out=0, in=-90] (cr)
+  % to[out=90, in=0] (ur)
+  % to[out=180, in=45] (cur)
+  % to[out=225, in=45] (icur)
+  % to[out=225, in=45] (o)
+  % to[out=225, in=45] (icbl)
+  % to[out=225, in=45] (cbl)
+  % to[out=225, in=45] (bl);
+
+  \draw[densely dotted] (0,0) circle (\cr);
+
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing,calligraphy}
+
+\begin{document}
+\begin{tikzpicture}
+
+  \pgfmathsetmacro{\sidelen}{1}
+  \pgfmathsetmacro{\epslen}{\sidelen/2}
+
+  \coordinate (ul) at (-\sidelen,  \sidelen);
+  \coordinate (ur) at ( \sidelen,  \sidelen);
+  \coordinate (bl) at (-\sidelen, -\sidelen);
+  \coordinate (br) at ( \sidelen, -\sidelen);
+
+  \draw[densely dotted, black, fill=blue, opacity=.2] (bl) rectangle
+  (ur);
+
+  \coordinate (lc) at (-\sidelen, 0);
+  \coordinate (rc) at ( \sidelen, 0);
+
+  \begin{scope}[every node/.style={fill=black, circle, inner sep=1pt}]
+    \node (l) at (lc) {};
+    \node (r) at (rc) {};
+  \end{scope}
+
+  \draw (lc) -- (rc);
+
+
+  \draw (0,0) -- ++(0, \epslen);
+  \draw[decorate, decoration = {calligraphic brace,mirror,raise=.2em}]
+  (0,.025) -- ++(0,\epslen-.025) node[pos=.5, right=.35em, scale=.75] {$O(\delta)$};
+
+
+
+
+\end{tikzpicture}
+\end{document}

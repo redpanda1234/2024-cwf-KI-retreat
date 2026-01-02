@@ -1,0 +1,33 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}
+
+  \pgfmathsetmacro{\sidelen}{1}
+
+  \coordinate (ul) at (-\sidelen,  \sidelen);
+  \coordinate (ur) at ( \sidelen,  \sidelen);
+  \coordinate (bl) at (-\sidelen, -\sidelen);
+  \coordinate (br) at ( \sidelen, -\sidelen);
+
+  \draw[densely dotted, black, fill=blue, opacity=.2] (bl) rectangle
+  (ur);
+
+  \coordinate (lc) at (-\sidelen, 0);
+  \coordinate (rc) at ( \sidelen, 0);
+
+  \begin{scope}[every node/.style={fill=black, circle, inner sep=1pt}]
+    \node (l) at (lc) {};
+    \node (r) at (rc) {};
+  \end{scope}
+
+  \draw (lc) -- (rc);
+
+
+
+
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,48 @@
+\documentclass{standalone}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{tikzpicture}
+  \pgfmathsetmacro{\dx}{1}
+
+  \pgfmathsetmacro{\cdx}{\dx/2}
+  \pgfmathsetmacro{\cr}{sqrt(2)*\cdx}
+
+  \coordinate (ul) at ( -\dx,  \dx);
+  \coordinate (bl) at ( -\dx, -\dx);
+
+  \coordinate (cul) at (-\cdx,  \cdx);
+  \coordinate (cur) at ( \cdx,  \cdx);
+  \coordinate (cbl) at (-\cdx, -\cdx);
+  \coordinate (cbr) at ( \cdx, -\cdx);
+
+  \coordinate  (c) at ( 0,    0);
+  \coordinate (ur) at (1.5*\dx,  \dx);
+  \coordinate (br) at (1.5*\dx, -\dx);
+  \coordinate (cr) at (2.5*\dx,    0);
+
+  % \begin{scope}[every node/.style={fill=black, inner sep=.75pt, circle}]
+  %   \foreach \coord in {cul, cur, cbl, cbr}{
+  %     \node () at (\coord) {};
+  %   }
+  % \end{scope}
+
+  \draw (ul) to[out=-45, in=135] (cul);
+  \draw[red] (cul)
+  to[out=-45, in=180] (c)
+  to[out=0, in=225] (cur);
+  \draw (cur)
+  to[out=45, in=180] (ur)
+  to[out=0, in=90] (cr)
+  to[out=-90, in=0] (br)
+  to[out=180, in=-45] (cbr)
+  to[out=135, in=0] (c)
+  to[out=180, in=45] (cbl)
+  to[out=225, in=45] (bl);
+
+  \draw[densely dotted] (0,0) circle (\cr);
+
+\end{tikzpicture}
+
+\end{document}

@@ -1,0 +1,16 @@
+*.fls
+*.toc
+*.blg
+*.aux
+*.log
+*.pre
+*.bbl*
+*.bcf*
+*.dvi
+*.fdb_latexmk
+*.nav
+*.out
+*.run*
+*.snm
+*.pdf
+**/auto/*.el

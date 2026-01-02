@@ -1,0 +1,50 @@
+\documentclass{standalone}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\begin{document}
+
+\begin{tikzpicture}[
+  declare function={
+    topsin(\x)=(\x<0)*(((\x)^3)*sin(360/(2*3.14*\x))) +
+    (\x>=0)*(0);
+  }
+  ]
+  \pgfmathsetmacro{\dx}{.0625}
+
+  \pgfmathsetmacro{\xmin}{-1}
+  \pgfmathsetmacro{\xmax}{1}
+  \pgfmathsetmacro{\ymin}{-1}
+  \pgfmathsetmacro{\ymax}{1}
+  \pgfmathsetmacro{\sxmin}{\xmin+\dx}
+  \pgfmathsetmacro{\sxmax}{\xmax-\dx}
+
+  \pgfmathsetmacro{\xticknext}{\xmin + .1}
+  \pgfmathsetmacro{\yticknext}{\ymin + .1}
+
+
+
+  \begin{axis}[
+    axis equal image,
+    unbounded coords=jump,
+    % grid=both,
+    % grid style={line width=.1pt, draw=gray!10},
+    % major grid style={line width=.2pt,draw=gray!50},
+    % grid style={line width=0.35pt, draw=gray!75},
+    % axis lines=center,
+    % axis line style={-},
+    xmin=\xmin, xmax=\xmax,
+    ymin=\ymin, ymax=\ymax,
+    % minor tick num=10,
+    % ytick={\ymin, \yticknext, ..., \ymax},
+    every axis plot/.append style={line width=0.95pt, color=white},
+    ]
+    \node () at (0,0) {\includegraphics[scale=.561]{tsin-medax.pdf}};
+    % \node () at (0,0) {\includegraphics[scale=.5225]{tsin-medax.pdf}};
+
+    \addplot[domain=-1:1, samples=100] {topsin(x)};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

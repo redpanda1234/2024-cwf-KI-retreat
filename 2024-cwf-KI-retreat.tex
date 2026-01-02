@@ -1,0 +1,724 @@
+\documentclass{fkpresentation}
+
+% Information to be included in the title page:
+\title{Monge-Kantorovich Fitting Under a Sobolev Budget}
+\subtitle{\emph{Or: Sobolev-Constrained Principal Curves and
+    Surfaces}}
+\author{Forest Kobayashi}
+\institute{Joint work with Young-Heon Kim (UBC) and Jonathan
+    Hayase (UW)}
+\date{Thursday, August 22\textsuperscript{nd} 2024}
+
+
+\usepackage{multicol}
+\setlength{\columnseprule}{.25pt}
+\def\columnseprulecolor{\color{gray!50!white}}
+
+\usepackage{contour}
+\usepackage{rotating}
+\usepackage[skins]{tcolorbox}
+\usepackage{fkmath}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{calc, intersections,through,backgrounds}
+
+\input{local-macros.tex}
+
+\makeatletter
+\def\th@mystyle{%
+  \normalfont % body font
+  \setbeamercolor{block title example}{bg=orange,fg=black}
+  \setbeamercolor{block body example}{bg=orange!20,fg=black}
+  \def\inserttheoremblockenv{exampleblock}
+}
+\makeatother
+
+
+\theoremstyle{mystyle}
+\newtheorem*{conjecture}{Conjecture}
+
+
+
+
+
+% \newtcolorbox{defbox}{
+% colback=orange!10,
+% colframe=orange!90!black,
+% title=Definition
+% }
+
+\logo{}
+% \logo{
+% \makebox[0.975\paperwidth]{%
+% \raisebox{-.75em}{
+%       % \includegraphics[width=1.5cm,keepaspectratio]{ubc-logo.pdf}}%
+% \hfill%
+% \raisebox{.5em}{
+%       % \includegraphics[width=1cm,keepaspectratio=true]{logo.pdf}}%
+
+
+
+% }%
+% }
+
+\usecolortheme{whale}
+
+\begin{document}
+\frame{\titlepage}
+
+\section{Introduction}
+
+\begin{frame}{Overview}
+  \begin{itemize}
+    \item Summary: Approximating $n$-dimensional measure with
+      $m$-dimensional measure
+    \item Talk is front-loaded
+    \item Outline
+      \begin{itemize}
+        \item Our \emph{initial} motivation
+        \item Related work
+        \item A few results
+        \item Numerics
+        \item Follow-up work
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Our Initial Motivation}
+  \only<1,3>{
+  \begin{notbox}
+    \vspace{-.25em}
+    \begin{multicols}{2}
+      \textbf{Given:}
+      \begin{enumerate}
+        \item A compact $\cset \subseteq \RR^n$
+        \item A rope constrained by $\cost(\mrm{rope}) \leq \budg$,
+      \end{enumerate}
+
+      \columnbreak
+
+      \textbf{Find:}
+      \begin{itemize}
+        \item The rope shape that best ``fills'' $\cset$.
+      \end{itemize}
+    \end{multicols}
+    % \vspace{.25em}
+  \end{notbox}
+
+  % ``Filling'' quantified by
+  % \[
+  %   \min_{\imeas \in \pmeas(\fmap([0,1]))} \wassp(\cmeas, \imeas)
+  % \]
+  Goal: Quantify ``efficiency'' of space-filling curves}
+
+\only<2>{
+  Hilbert Curve:
+  \begin{figure}[H]
+    \centering
+    \includegraphics[scale=.5]{figures/hilbert-curve/hilbert-curve.pdf}
+  \end{figure}
+  Peano Curve:
+  \begin{figure}[H]
+    \centering
+    \includegraphics[scale=.5]{figures/peano-curve/peano-curve.pdf}
+  \end{figure}
+  (not exactly apples-to-apples; length scales differently in order)
+}
+
+\only<3>{
+  \hrulefill
+
+  To discuss:
+  \begin{itemize}
+    \item Meaning of ``filling?''
+    \item What should $\cost$ be?
+  \end{itemize}
+
+}
+
+% \pause
+
+% \hrulefill
+
+% Important questions:
+  % \begin{itemize}
+  %   \item Meaning of ``filling?''
+  %   \item Generalization to $m$-surfaces?
+  % \end{itemize}
+
+  % \begin{itemize}
+  % \item Our original motivation
+
+  % \end{itemize}
+\end{frame}
+
+\section{Defining Problem}
+
+\begin{frame}{Notion of ``Filling''}
+  Q: Which is ``better?'' Why? \only<2>{\color{blue!80!black}
+    \emph{One idea\ldots }}
+  \only<1>{
+    \begin{figure}[H]
+    \centering
+    \begin{subfigure}{.49\linewidth}
+      \centering
+      \includegraphics[scale=1]{figures/example-closest-pt-proj/great-fill-2.pdf}
+      \caption{One candidate}
+    \end{subfigure}
+    \begin{subfigure}{.49\linewidth}
+      \centering
+      \includegraphics[scale=1]{figures/example-closest-pt-proj/bad-fill-2.pdf}
+      \caption{\ldots And another}
+    \end{subfigure}
+  \end{figure}
+}
+\only<2>{
+    \begin{figure}[H]
+      \centering
+      \begin{subfigure}{.49\linewidth}
+        \centering
+        \includegraphics[scale=1]{figures/example-closest-pt-proj/great-fill-pts-2.pdf}
+        \caption{A ``good'' filling}
+      \end{subfigure}
+      \begin{subfigure}{.49\linewidth}
+        \centering
+        \includegraphics[scale=1]{figures/example-closest-pt-proj/bad-fill-pts-2.pdf}
+        \caption{A ``bad'' filling}
+      \end{subfigure}
+    \end{figure}
+  }
+\end{frame}
+
+\begin{frame}{Notion of ``Filling,'' cont.}
+  \begin{columns}
+    \begin{column}{.6\linewidth}
+      Proposal: Average distance
+      \begin{align*}
+        \objf(\fmap)
+        &= \frac{1}{m(\Omega)} \int_\Omega d(\omega,
+          \mathrm{img}(\fmap)) \dd \omega \only<2>{ \\
+        &= {\color{blue!80!black} \EE_{\mathrm{Unif}(\Omega)}
+          [d(\omega, \mathrm{img}(\fmap))]}}
+      \end{align*}
+      \pause
+      \ldots What's the fundamental object?
+    \end{column}
+    \begin{column}{.4\linewidth}
+      \begin{figure}[H]
+      \centering
+      \begin{subfigure}{.49\linewidth}
+        \centering
+        \includegraphics[scale=.5]{figures/example-closest-pt-proj/great-fill-pts-2.pdf}
+        \caption{}
+      \end{subfigure}
+      \begin{subfigure}{.49\linewidth}
+        \centering
+        \includegraphics[scale=.5]{figures/example-closest-pt-proj/bad-fill-pts-2.pdf}
+        \caption{}
+      \end{subfigure}
+    \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{``Filling'' Other Measures}
+  Proposal: Minimize $\int_\Omega d\only<2>{^{\color{red}
+      \objp}}(\omega, \mathrm{img}(\fmap)) \dd \rho(\omega) =
+  \EE_{\rho}[d\only<2>{^{\color{red}\objp}}(\omega,
+  \mathrm{img}(\fmap))]$
+  \begin{figure}[H]
+    \centering
+    \begin{subfigure}{.49\linewidth}
+      \centering
+      \includegraphics[scale=1]{figures/example-closest-pt-proj/great-fill-pts-normal.pdf}
+      \caption{A ``bad'' filling}
+    \end{subfigure}
+    \begin{subfigure}{.49\linewidth}
+      \centering
+      \includegraphics[scale=1]{figures/example-closest-pt-proj/bad-fill-pts-normal.pdf}
+      \caption{A ``good'' filling}
+    \end{subfigure}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Summary of ``Filling''}
+  For $\objp \geq 1$, $\cmeas \in \pmeas(\cset)$, let
+  \[
+    \objfp(\fmap; \cmeas) = \int_\cset d^\objp(\cpt, \mrm{img}(\fmap))
+    \dd \cmeas(\cpt)
+  \]
+  \ldots Connection to OT?
+  \pause
+  \begin{itemize}
+    \item Denote $\pi(\cpt) = \mathrm{proj}_{\mrm{img}(\fmap)}(\cpt)$
+      and $\imeas = \pi_{\# \cmeas}$:
+      \begin{align*}
+        \objfp(\fmap; \cmeas)
+        &= \wpp(\cmeas, \imeas) \\
+        &\only<2>{\,\phantom{= \inf_{\imeas' \in
+          \pmeas(\mathrm{img}(\fmap))} \wpp(\cmeas, \imeas')}}
+          \only<3>{= \inf_{\imeas' \in \pmeas(\mathrm{img}(\fmap))}
+          \wpp(\cmeas, \imeas')}
+      \end{align*}
+      \only<3>{
+    \item Next: $m$-surfaces; higher-order constraints
+      }
+  \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Quantifying ``Complexity''}
+  \begin{itemize}
+    \item No meaningful constraint $\implies$ ``efficiency''
+      meaningless
+    \item Our choice: $W^{k,q}(X; \Omega)$ Sobolev norm
+      (denoted $\cost(\fmap)$)
+      \pause
+    \item Problem statement:
+      \begin{notbox}
+        \vspace{-.25em}
+        \begin{multicols}{2}
+          \textbf{Given:}
+          \begin{enumerate}
+            \item A measure $\cmeas \in \pmeas(\cset)$,
+            \item A budget $\ell \geq 0$,
+            \item A space $W^{k,q}(X; \Omega)$
+          \end{enumerate}
+
+          \columnbreak
+
+          \textbf{Goal:}
+          \begin{itemize}
+            \item Minimize: $\objfp(\fmap; \cmeas)$
+            \item Subject to: $\cost(\fmap) \leq \ell$
+          \end{itemize}
+        \end{multicols}
+      \end{notbox}
+      \begin{itemize}
+        \item Technical hypotheses: $X, \Omega$ are ``nice,'' $1 < q <
+          \infty$, and $kq > m$
+        \item Example applications (Routing, Catalyst Design, ML)
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Related work}
+  \begin{itemize}
+    \item Average-Distance Problem: $m = 1$, $\cost(\fmap) = \mathcal
+      H^1(\mathrm{img}(\fmap))$
+      \begin{itemize}
+        \item Buttazzo, Oudet, and Stepanov, 2002; many more (see
+          review in Lemenant, 2012)
+        \item Doesn't generalize obviously to $m > 1$
+      \end{itemize}
+    \item Principal Curves and Surfaces: $\cost(\fmap) =
+      \mathrm{length}(\fmap)$
+      \begin{itemize}
+        \item Hastie and Stuetzle, 1989; K\'egl et al., 2000; Kirov
+          and Slep\v{c}ev, 2017; Lu and Slep\v{c}ev, 2013, 2016, 2020;
+          Delattre and Fischer, 2018
+      \end{itemize}
+    \item Smoothing splines: $\cmeas$ essentially $m$-dimensional; $p
+      = 2$, $\cost(\fmap) = \sum_{\abs{\mind} = k} \norm{D^\alpha
+      \fmap_i}_{L^2}$
+      \begin{itemize}
+        \item Tons of references
+        \item Some formulations more similar to ours (Wang, Pottman,
+          and Liu, 2006)
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\section{Features of The Problem}
+
+\begin{frame}{Comparison to Principal Curves}
+  \begin{itemize}
+    \item Principal curves: $\cost(\fmap) =
+      \mathrm{length}(\fmap)$
+    \item Key distinction:
+      \begin{itemize}
+        \item $\arclen(\fmap)$ parametrization-independent.
+        \item For $\sobk > 1$, $\sobnorm{\fmap}$ \textbf{severely}
+          parametrization-dependent.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Case Study: Local Improvements}
+  \begin{notbox}
+    \textbf{Question:} Given $\delta$ extra budget, can we improve
+    $\objfp(\fmap)$?
+  \end{notbox}
+  \pause
+  \begin{itemize}
+    \item Can't just ``extend'' $\fmap$ past $\partial \fmap(\dset)$\ldots
+      % \only<3>{
+      \only<2>{
+      \begin{figure}[H]
+        \centering
+        \begin{subfigure}{.49\linewidth}
+          \centering
+          \includegraphics[scale=.7]{figures/fmap-on-boundary/fmap-on-boundary.pdf}
+          \caption{$\fmap(\dset)$}
+          \label{fig:fmap-on-boundary}
+        \end{subfigure}
+        \begin{subfigure}{.49\linewidth}
+          \centering
+          \includegraphics[scale=.7]{figures/fmap-on-boundary/unhelpful-extension.pdf}
+          \caption{Extended $\fmap(\dset)$}
+        \end{subfigure}
+      \end{figure}
+      }
+      \pause
+    \item Interior modifications? Challenging when $\sobk > 1$
+  \end{itemize}
+  \begin{figure}[H]
+    \centering
+    \begin{subfigure}{.32\linewidth}
+      \centering
+      \includegraphics{figures/arclength-difference/pre-spike.pdf}
+      \caption{Initial $\fmap$}
+    \end{subfigure}
+    \begin{subfigure}{.32\linewidth}
+      \centering
+      \includegraphics{figures/arclength-difference/post-spike.pdf}
+      \caption{$\arclen(\fmap)$ case}
+      \label{fig:post-spike}
+    \end{subfigure}
+    \begin{subfigure}{.32\linewidth}
+      \centering
+      \includegraphics{figures/arclength-difference/smooth-perturbation.pdf}
+      \caption{Sobolev case}
+    \end{subfigure}
+  \end{figure}
+
+\end{frame}
+
+\section{Some Results}
+
+\begin{frame}{Trying ``Gradient Flow'' of some kind?}
+  \begin{notbox}\vspace{-.5em}
+    \begin{theorem}
+      Let $\fmap \in C(\dset; \cset)$ and $\pert \in C(\dset; \rcdim)$.
+      Then if
+      \begin{enumerate}
+        \item $\objp > 1$, or
+        \item $\objp = 1$ with a mild hypothesis,
+      \end{enumerate}
+      there exists a well-defined vector field $F_\pert$ and measure
+      $\mu_\pert$ on $\dset$ s.t.\
+      \[
+        \delta_\pert \objfp(\fmap; \cmeas) = \int_\dset -\ip{F_\pert,
+          \pert} \dd \mu_\pert(\dpt)
+      \]
+      With some extra hypotheses, $F_\pert$, $\mu_\pert$ can be made
+      independent of $\pert$.
+    \end{theorem}
+  \end{notbox}
+  \begin{itemize}
+    \item Constraint-agnostic!
+    \item \ldots But this causes problems of its own
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Can handle complicated modifications}
+  \textbf{Example 1:}
+  \begin{figure}[H]
+    \centering
+    \begin{subfigure}{.32\linewidth}
+      \centering
+      \includegraphics[scale=.7]{figures/grad-theorems-comp/unperturbed.pdf}
+      \caption{Initial $\fmap$}
+    \end{subfigure}
+    \begin{subfigure}{.32\linewidth}
+      \centering
+      \includegraphics[scale=.7]{figures/grad-theorems-comp/noncont-pert.pdf}
+      \caption{Ex.\ perturbation 1}
+    \end{subfigure}
+    \begin{subfigure}{.32\linewidth}
+      \centering
+      \includegraphics[scale=.7]{figures/grad-theorems-comp/cont-pert-2.pdf}
+      \caption{Ex.\ perturbation 2}
+    \end{subfigure}
+  \end{figure}
+
+  \textbf{Example 2:}
+  \begin{figure}[H]
+    % \\[-.75em]
+    % \begin{subfigure}{1.0\linewidth}
+    %   \centering
+    %   \begin{tikzpicture}
+    %     \draw[densely dotted] (0,0) -- (10,0);
+    %   \end{tikzpicture}
+    % \end{subfigure} \\[1em]
+    % \end{figure}
+    % \begin{figure}[H]
+    %   \continuedfloat
+    \begin{subfigure}{.32\linewidth}
+      \centering
+      \includegraphics[scale=.7]{figures/grad-theorems-comp/unperturbed-tangential.pdf}
+      \caption{Another initial
+        $\fmap$}
+    \end{subfigure}
+    \begin{subfigure}{.32\linewidth}
+      \centering
+      \includegraphics[scale=.7]{figures/grad-theorems-comp/perturbed-tangential.pdf}
+      \caption{Ex.\ perturbation 1}
+    \end{subfigure}
+    \begin{subfigure}{.32\linewidth}
+      \centering
+      \includegraphics[scale=.7]{figures/grad-theorems-comp/cont-perturbed-tangential.pdf}
+      \caption{Ex.\ perturbation 2}
+    \end{subfigure}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Problem: $F_\xi$ inherits little regularity}
+  Let $\fmap(x) = (x, x^3 \sin(1/x))$ with $\cset$ a
+    square\only<2>{(not to scale!)}.
+  \only<1>{
+    \begin{figure}[H] \centering
+      \includegraphics[scale=.8]{figures/topologists-sine/tsin-in-box.pdf}
+    \end{figure}
+  }
+  \only<2>{
+    \begin{figure}[H]
+      \centering
+      \includegraphics[scale=.4]{figures/topologists-sine/tsin-medax-fine-3.pdf}
+    \end{figure}
+  }
+\end{frame}
+
+\begin{frame}{Good News}
+  \begin{itemize}
+    \item Improvements exist:
+      \begin{notbox}
+        \vspace{-.5em}
+        \begin{theorem}
+          If there exists any $\pert$ s.t.\ $F_\pert$ is nontrivial, then
+          there exists a local $\wt \pert \in C^\infty$ with $\delta_\pert
+          \objfp(\fmap; \rho) < 0$
+        \end{theorem}
+      \end{notbox}
+    \item Framework of $F_\pert$ informs approach to other problems
+      (project with Lucas)
+    \item $F_\pert$ trivially well-behaved for discretized $\fmap$,
+      $\cmeas$
+      \begin{itemize}
+        \item Theorem: $\objfp(\fmap, \cmeas)$ jointly continuous.
+          Corollary: Consistency
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\section{Experiments}
+
+\begin{frame}{Numerics}
+  \begin{itemize}
+    \item Assume $m = 1$, $n = 2$, $\cmeas$ uniform, $\supp(\cmeas)$
+      convex
+    \item Sample $N$ points from $\fmap$ (assumed to be a spline)
+    \item Fast routine for $G_\pert = \delta_\pert \cost(\fmap)$: $O(k
+      N)$
+      \begin{itemize}
+        \item $k = $ weak derivative order, so essentially $O(N)$
+      \end{itemize}
+    \item Compute Voronoi cells: $O(N \log N)$
+    \item Fast computation of $F_\pert$ for \emph{general} $p$:
+      $O(NM)$, where $M$ is the average number of boundary
+      points per Voronoi cell
+    \item Perturb by $\eta F_\xi + \lambda G_\pert$ and fit new spline
+    \item Reparametrize by arc length via reduction to elliptic
+      integral
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Generative Learning}
+  \begin{itemize}
+    \item Soft Proposal: Monge-Kantorovich Fitting gives
+      loosely-analogous toy problem for some black-box models
+    \item Like WGAN, but learns only geometry of support of
+      approximating measure
+    \item Regularizing \emph{generator}, not critic
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Proposed mechanism: Regularizing Generator}
+
+\begin{figure}[H]
+  \centering
+  \only<1>{
+  \begin{subfigure}[c]{.49\linewidth}
+    \centering
+    \includegraphics[scale=.15]{figures/brancher-reg-vs-nonreg/reg-0001.png}
+    \caption{$i=1$}
+  \end{subfigure}
+  \begin{subfigure}[c]{.49\linewidth}
+    \centering
+    \includegraphics[scale=.15]{figures/brancher-reg-vs-nonreg/reg-0110.png}
+    \caption{$i=110$}
+  \end{subfigure}
+  }
+% \end{figure}
+% \begin{figure}[H]
+%   \ContinuedFloat
+  \only<2>{
+  \begin{subfigure}[c]{.49\linewidth}
+    \centering
+    \includegraphics[scale=.15]{figures/brancher-reg-vs-nonreg/reg-0800.png}
+    \caption{$i=800$}
+  \end{subfigure}
+  \begin{subfigure}[c]{.49\linewidth}
+    \centering
+    \includegraphics[scale=.15]{figures/brancher-reg-vs-nonreg/reg-1120.png}
+    \caption{$i=1120$}
+  \end{subfigure}
+  }
+
+  \only<3>{
+% \end{figure}
+% \begin{figure}[H]
+%   \ContinuedFloat
+  \begin{subfigure}[c]{.49\linewidth}
+    \centering
+    \includegraphics[scale=.15]{figures/brancher-reg-vs-nonreg/reg-1850.png}
+    \caption{$i=1850$}
+  \end{subfigure}
+}
+\end{figure}
+\end{frame}
+
+\begin{frame}{(cont.): Unregularized Generator}
+  \begin{figure}[H]
+    \centering
+    \only<1>{
+    \begin{subfigure}[c]{.49\linewidth}
+      \centering
+      \includegraphics[scale=.15]{figures/brancher-reg-vs-nonreg/unreg-0110.png}
+      \caption{$i=110$}
+    \end{subfigure}
+    \begin{subfigure}[c]{.49\linewidth}
+      \centering
+      \includegraphics[scale=.15]{figures/brancher-reg-vs-nonreg/unreg-0800.png}
+      \caption{$i=800$}
+    \end{subfigure}
+  }
+  \only<2>{
+    \vspace{-.5em}
+    \begin{subfigure}[c]{.49\linewidth}
+      \centering
+      \includegraphics[scale=.15]{figures/brancher-reg-vs-nonreg/unreg-1120.png}
+      \caption{$i=1120$}
+    \end{subfigure}
+    \begin{subfigure}[c]{.49\linewidth}
+      \centering
+      \includegraphics[scale=.15]{figures/brancher-reg-vs-nonreg/unreg-1850.png}
+      \caption{$i=1850$}
+    \end{subfigure}
+    }
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Comparison on MNIST}
+\begin{figure}[H]
+  \only<1>{
+    \begin{subfigure}{.49\linewidth}
+      \centering
+      \includegraphics[scale=.47]{figures/curvegan-mnist-wd/0000.jpeg}
+      \caption{1 epoch (wd)}\label{fig:curvegan-mnist-wd-1}
+    \end{subfigure}
+    \begin{subfigure}{.49\linewidth}
+      \centering
+      \includegraphics[scale=.47]{figures/curvegan-mnist/0000.jpeg}
+      \caption{1 epoch (reg)}\label{fig:curvegan-mnist-1}
+    \end{subfigure}
+  }
+  \only<2>{
+    \begin{subfigure}{.49\linewidth}
+      \centering
+      \includegraphics[scale=.47]{figures/curvegan-mnist-wd/0029.jpeg}
+      \caption{30 epochs (wd)}\label{fig:curvegan-mnist-wd-30}
+    \end{subfigure}
+    \begin{subfigure}{.49\linewidth}
+      \centering
+      \includegraphics[scale=.47]{figures/curvegan-mnist/0029.jpeg}
+      \caption{30 epochs (reg)}\label{fig:curvegan-mnist-30}
+    \end{subfigure}
+  }
+  \only<3>{
+    \begin{subfigure}{.49\linewidth}
+      \centering
+      \includegraphics[scale=.47]{figures/curvegan-mnist-wd/0099.jpeg}
+      \caption{100 epoch (wd)}\label{fig:curvegan-mnist-wd-100}
+    \end{subfigure}
+    \begin{subfigure}{.49\linewidth}
+      \centering
+      \includegraphics[scale=.47]{figures/curvegan-mnist/0099.jpeg}
+      \caption{100 epoch (reg)}\label{fig:curvegan-mnist-100}
+    \end{subfigure}
+  }
+  \only<4>{
+    \begin{subfigure}{.49\linewidth}
+      \centering
+      \includegraphics[scale=.47]{figures/curvegan-mnist-wd/0999.jpeg}
+      \caption{1000 epochs (wd)}\label{fig:curvegan-mnist-wd-1000}
+    \end{subfigure}
+    \begin{subfigure}{.49\linewidth}
+      \centering
+      \includegraphics[scale=.47]{figures/curvegan-mnist/0999.jpeg}
+      \caption{1000 epochs (reg)}\label{fig:curvegan-mnist-1000}
+    \end{subfigure}
+}
+\caption{Visualization of $\fmap$ sampled at $15^2$ uniformly-spaced
+  points on $[0,1]$}
+\end{figure}
+\end{frame}
+
+
+% \begin{frame}{Some Simulations}
+%   \begin{figure}[H]
+%     \centering
+%     \only<1>{
+%       \includegraphics[scale=.2]{figures/voronoi-examples/image_0000.png}
+%     }
+%     \only<2>{
+%       \includegraphics[scale=.2]{figures/voronoi-examples/image_0003.png}
+%     }
+%     \only<3>{
+%       \includegraphics[scale=.2]{figures/voronoi-examples/image_0006.png}
+%     }
+%     \only<4>{
+%       \includegraphics[scale=.2]{figures/voronoi-examples/image_0009.png}
+%     }
+%     \only<5>{
+%       \includegraphics[scale=.2]{figures/voronoi-examples/image_0011.png}
+%     }
+%     \only<6>{
+%       \includegraphics[scale=.2]{figures/voronoi-examples/image_0013.png}
+%     }
+% \end{figure}
+% \end{frame}
+
+% \section{Conclusion}
+\begin{frame}
+  \begin{center}
+    \vfill
+    \Large Thank you!
+    \vfill
+  \end{center}
+\end{frame}
+
+% \begin{frame}[allowframebreaks]{References}
+%   \nocite{*}
+%   \bibliographystyle{amsalpha}
+%   \bibliography{pres}
+% \end{frame}
+
+\end{document}
+
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End

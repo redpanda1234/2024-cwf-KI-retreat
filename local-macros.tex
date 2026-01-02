@@ -1,0 +1,701 @@
+% Organizational stuff
+\def\figdir{figures}
+
+%%% General macros
+%
+\DeclareMathOperator{\diam}{diam}
+
+
+%%% Parameters and notation
+%
+% Indicator functions
+\newcommand{\indic}{1}
+%
+\newcommand{\sfn}{\mathsf{N}}
+%
+% Almost sure equality
+\newcommand{\eqas}{\ensuremath \overset{\rm a.s.}{=}}
+\newcommand{\toas}{\ensuremath \overset{\rm a.s.}{\to}}
+%
+% Sequences
+\newcommand{\seq}[2][]{\set[#1]{#2}}
+%
+% General set theory stuff
+% \RR \geq 0
+\newcommand{\rgz}{\ensuremath \RR^{\geq 0}}
+
+% The borel sigma algebra
+\newcommand{\borel}{\ensuremath \mc B}
+
+% Set of all probability measures on a set
+\newcommand{\pmeas}{\ensuremath \mc P}
+
+% Generic set element
+\newcommand{\tinybox}{\,\scalebox{.6}{\ensuremath \square}\,}
+\newcommand{\tinytri}{\,\scalebox{.6}{\ensuremath \triangle}\,}
+
+% Domain
+\newcommand{\ddim}{\ensuremath m} % domain dimension
+\newcommand{\rddim}{\ensuremath \RR^\ddim}
+\newcommand{\dset}{\ensuremath X} % domain set
+\newcommand{\dsj}{\dset_j}
+\newcommand{\dpt}{\ensuremath x}  % point in the domain
+\newcommand{\dptmax}{\dpt_{\rm max}}  % point in the domain
+\newcommand{\dptspec}{\dpt_{\specind}}
+\newcommand{\dmeas}{\ensuremath\mu} % domain set measure
+\newcommand{\dunif}{\dmeas_{\rm unif}} % domain set measure
+\newcommand{\dalg}{\ensuremath \mc M} % domain sigma-algebra
+% \newcommand{\dsub}{\ensuremath U}
+\newcommand{\dsn}{\mathsf{\dset_N}} % empirical measure on dset
+\newcommand{\dsub}{\dset^\circ}
+\newcommand{\dsetn}{\dset_N}
+\newcommand{\dptsf}{\ensuremath \mathsf{\dpt}}
+
+% Codomain
+\newcommand{\cdim}{\ensuremath n}
+\newcommand{\rcdim}{\ensuremath \RR^\cdim}
+\newcommand{\cset}{\ensuremath \Omega} % codomain set
+\newcommand{\cpt}{\ensuremath \omega} % point in the codomain
+\newcommand{\cmeas}{\ensuremath \rho} % codomain set measure
+\newcommand{\calg}{\ensuremath \mc R}
+\newcommand{\cmeasn}{\cmeas_N}
+\newcommand{\cmiptjn}{\cmeas_{\ipt_j}^N}
+\newcommand{\cunif}{\cmeas_{\rm unif}}
+
+% Image set
+\DeclareMathOperator{\image}{Image}
+\newcommand{\iset}{\ensuremath Y} % image set
+\newcommand{\isj}{\iset_j}
+\newcommand{\isn}{\mathsf{\iset_N}}
+\newcommand{\ipt}{\ensuremath y}  % point in the image
+\newcommand{\iptmin}{\ipt_{\rm min}}  % point in the image
+\newcommand{\iptmax}{\ipt_{\rm max}}  % point in the image
+\newcommand{\iptjn}{\ipt_j^N}
+\newcommand{\iptsf}{\ensuremath \mathsf{\ipt}}
+\newcommand{\iptsfj}{\ensuremath \iptsf_{\mathsf{j}}}
+\newcommand{\iptsfjn}{\ensuremath \iptsf_{\mathsf{j}}^{\sfn}}
+\newcommand{\iptsfn}{\ensuremath \iptsf_{\sfn}}
+\newcommand{\iptsfnt}{\ensuremath \wt{\iptsf}_{\sfn}}
+\newcommand{\imeas}{\ensuremath\nu} % image set measure
+\newcommand{\imeasna}{\imeas_\infty^N} % image set measure
+\newcommand{\imeasnb}{\imeas_N^\infty} % image set measure
+\newcommand{\imeasnm}{\imeas_N^M} % image set measure
+\newcommand{\imeasnn}{\imeas_N^N} % image set measure
+\newcommand{\imeasn}{\imeas_N}
+\newcommand{\ialg}{\ensuremath \mc N} % image set sigma algebra
+\newcommand{\iover}{\iset_{\rm overlap}}
+\newcommand{\ishat}{\ensuremath \widehat \iset} % perhaps this command name should be reconsidered...
+\newcommand{\isetn}{\iset_N}
+
+
+
+% Query set
+\newcommand{\qset}{\ensuremath Q}
+\newcommand{\qpt}{\ensuremath q}
+\newcommand{\qmeas}{\dmeas}
+
+% Special sets
+%
+% Density set
+%
+\newcommand{\denpts}{\mf D}
+\newcommand{\adenpts}{\denpts(A)}
+\newcommand{\adenptsc}{\denpts(A; \cmeas)}
+\newcommand{\cdenpts}{\denpts(\cmeas)}
+%
+% Nonconvergence set
+\newcommand{\nonconv}{\ensuremath A}
+%
+% Discontinuity set
+\newcommand{\discontsymb}{\ensuremath S}
+\newcommand{\dcall}{\discontsymb}
+\newcommand{\dcinds}{\ensuremath \Lambda}
+\newcommand{\dcind}{\ensuremath \lambda}
+\newcommand{\dcindo}{\ensuremath \lambda}
+\newcommand{\dcl}{\discontsymb_{\dcind}}
+\newcommand{\dco}{\discontsymb_{\dcindo}}
+\newcommand{\dcls}{\set{\dcl}_{\dcind \in \dcinds}}
+
+%
+% Noninjectivity set
+\newcommand{\noninj}{\iset_{*}}
+\newcommand{\ist}{\ipt_{*}}
+\newcommand{\dst}{\dpt_{*}}
+\newcommand{\uxeps}{\ensuremath U_{\varepsilon}^\dset}
+
+% The countable density stuff
+\newcommand{\denset}{\ensuremath Q}
+\newcommand{\rx}{\ensuremath r_{\dpt}}
+\newcommand{\qx}{\ensuremath q_{\dpt}}
+\newcommand{\rqx}{\ensuremath r_{\qx}}
+\newcommand{\rj}{\ensuremath r_{\ind}}
+\newcommand{\xj}{\dpt_{\ind}}
+\newcommand{\reps}{\ensuremath r_\varepsilon}
+\newcommand{\breps}{\ensuremath B_{\reps}}
+\newcommand{\rspec}{\ensuremath r_{\specind}}
+\newcommand{\dspec}{\dpt_{\specind}}
+
+
+% Unequal dim OT macros
+\newcommand{\uneqdd}{\ensuremath \ddim}
+\newcommand{\uneqds}{\ensuremath \dset}
+\newcommand{\uneqdp}{\ensuremath \dpt}
+\newcommand{\uneqdm}{\ensuremath \dmeas}
+\newcommand{\uneqid}{\ensuremath \cdim}
+\newcommand{\uneqis}{\ensuremath Y}
+\newcommand{\uneqip}{\ensuremath y}
+\newcommand{\uneqim}{\ensuremath \nu}
+\newcommand{\uneqf}{\ensuremath \fmap}
+\newcommand{\uneqtp}{\ensuremath \gamma}
+\newcommand{\uneqtps}{\ensuremath \Gamma}
+\newcommand{\besttp}{\ensuremath \uneqtp^*}
+\newcommand{\bestertp}{\ensuremath \wt \uneqtp^*}
+
+% Zero subscripts
+\newcommand{\dz}{\dpt_0}
+\newcommand{\dptone}{\dpt_1}
+\newcommand{\iz}{\ipt_0}
+\newcommand{\io}{\ipt_1}
+\newcommand{\cz}{\cpt_0}
+\newcommand{\cmiz}{\cmeas_{\iz}}
+
+
+% Epsilon version of things
+\newcommand{\ieps}{\ensuremath i_\varepsilon}
+\newcommand{\Ieps}{\ensuremath I_\varepsilon}
+\newcommand{\dseps}{\dset_\varepsilon}
+\newcommand{\dpteps}{\dpt_\varepsilon}
+\newcommand{\iseps}{\iset_\varepsilon}
+\newcommand{\ipteps}{\ipt_\varepsilon}
+\newcommand{\iptepsj}{\ipt_{\epsj}}
+\newcommand{\ipejeven}{\ipt_{\varepsilon_{2j}}}
+\newcommand{\ipejodd}{\ipt_{\varepsilon_{2j+1}}}
+\newcommand{\iseted}{\edsuffix{\iset}}
+\newcommand{\isinf}{\iset_{\infty}}
+\newcommand{\diset}{\sf \iset}
+\newcommand{\peps}{\ensuremath p_\varepsilon}
+
+% \newcommand{\epsi}{\ensuremath \varepsilon_i}
+\newcommand{\epsj}{\ensuremath \varepsilon_j}
+% \newcommand{\amdptepsi}{\amdpt_{\epsi}}
+\newcommand{\amdptepsj}{\amdpt_{\epsj}}
+\newcommand{\amdptepsz}{\amdpt_{\epsj}^0}
+\newcommand{\amdptepso}{\amdpt_{\epsj}^1}
+
+
+\newcommand{\fepsj}{\fmap_{\epsj}}
+% \newcommand{\fepsj}{\fmap^{\epsj}}
+\newcommand{\fepsn}{\feps_N}
+\newcommand{\fthet}{\fmap^\theta}
+\newcommand{\fthetn}{\fthet_N}
+\newcommand{\fthetinf}{\fthet_\infty}
+\newcommand{\ceps}{\cpt_\varepsilon}
+
+
+% The map \fillmap : X \to Y giving our filling
+\newcommand{\fmap}{\ensuremath f}
+\newcommand{\fhat}{\widehat \fmap}
+\newcommand{\ftilde}{\wt \fmap}
+\newcommand{\feps}{\fmap_{\varepsilon}}
+\newcommand{\fepst}{\wt \fmap_{\varepsilon}}
+\newcommand{\fsf}{\ensuremath \mathsf{\fmap}}
+\newcommand{\fsfn}{\fsf_N}
+% \newcommand{\feps}{\fmap^{\varepsilon}}
+\newcommand{\finv}{\fmap^{-1}}
+\newcommand{\fed}{\edsuffix{\fmap}}
+\newcommand{\fbudg}{\fmap_\budg}
+\newcommand{\fn}{\fmap_N}
+\newcommand{\fmin}{\cpt_{{\cost}}}
+\newcommand{\fnc}{\cpt_{{\objf}}}
+\newcommand{\fm}{\cpt_{\rm m}}
+\newcommand{\finf}{\fmap_\infty}
+\newcommand{\fj}{\fmap_j}
+\newcommand{\fjp}{\fmap_j^+}
+\newcommand{\fjm}{\fmap_j^-}
+\newcommand{\fjseq}{\set{\fj}_{j=1}^\infty}
+\newcommand{\fji}{\fmap_{j_i}}
+\newcommand{\fjiseq}{\set{\fji}_{i=1}^\infty}
+\newcommand{\fjip}{\fmap_{j_{i'}}}
+\newcommand{\fjipseq}{\set{\fjip}_{i'=1}^\infty}
+\newcommand{\fjiph}{\fmap_{j_{i'_h}}}
+\newcommand{\fjiphseq}{\set[big]{\fjiph}_{h=1}^\infty}
+\newcommand{\fcompj}{\fmap^j}
+
+\newcommand{\fgood}{\fmap_{\rm good}}
+\newcommand{\fbad}{\fmap_{\rm bad}}
+
+\newcommand{\gmap}{\ensuremath g}
+
+% Sobolev things
+\newcommand{\sobw}{\ensuremath W}
+\newcommand{\sobk}{\ensuremath k} % order of weak derivatives
+\newcommand{\sobp}{\ensuremath q}
+\newcommand{\lpsets}{L^\sobp(\dset)}
+\newcommand{\linf}{L^\infty(\dset; \cset)}
+\newcommand{\wkp}{\sobw^{\sobk, \sobp}}
+\newcommand{\wkpsets}{\sobw^{\sobk, \sobp}(\dset; \cset)}
+% \newcommand{\wkpcirc}{\sobw^{\sobk, \sobp}(\dcirc; \cset)}
+
+% U
+\newcommand{\wkpu}{\sobw^{\sobk, \sobp}(\dsub)}
+\newcommand{\wkpuo}{\sobw^{\sobk, \sobp}(\dsub; \cset)}
+\newcommand{\wkpur}{\sobw^{\sobk, \sobp}(\dsub; \rcdim)}
+\newcommand{\lpnorm}[1]{\norm{#1}_{\lpsets}}
+\newcommand{\sobnorm}[1]{\norm{#1}_{\wkpsets}}
+\newcommand{\hxrnorm}[1]{\norm{#1}_{\holdxr}}
+\newcommand{\hxcnorm}[1]{\norm{#1}_{\holdxc}}
+\newcommand{\mind}{\ensuremath \alpha} % multiindex
+
+% C^k things
+\newcommand{\holda}{\ensuremath a}
+\newcommand{\holdr}{\ensuremath \gamma}
+\newcommand{\holdar}{C^{\holda, \holdr}}
+\newcommand{\holdu}{C^{\holda, \holdr}(\ol \dsub; \cset)}
+\newcommand{\holdur}{C^{\holda, \holdr}(\ol \dsub; \rcdim)}
+\newcommand{\holdxc}{C^{\holda, \holdr}(\dset; \cset)}
+\newcommand{\holdxr}{C^{\holda, \holdr}(\dset; \cset)}
+
+% Closest point projection
+\newcommand{\pmap}{\ensuremath \pi}
+\newcommand{\pmapset}{\ensuremath \Pi}
+\newcommand{\psfn}{\pmap_{\sfn}}
+\newcommand{\pf}{\pmap_{\fmap}}
+\newcommand{\pfs}{\pmapset_{\fmap}}
+\newcommand{\pft}{\wt{\pmap}_{\fmap}}
+\newcommand{\pfeps}{\pmap_{\feps}}
+\newcommand{\pfepss}{\pmapset_{\feps}}
+\newcommand{\pfepsjs}{\pmapset_{\fepsj}}
+\newcommand{\ppush}{\ensuremath \pmap_{\#}}
+\newcommand{\pfpr}{\ensuremath (\pf)_{\# \cmeas}}
+\newcommand{\pinv}{\ensuremath \pmap^{-1}}
+\newcommand{\pfinv}{\ensuremath \pf^{-1}}
+\newcommand{\pfinvipt}{\ensuremath \pfinv(\ipt)}
+\newcommand{\fibipt}{\ensuremath \pinv(\ipt)}
+
+% Some common pushforwards
+\newcommand{\dpush}{\ensuremath \imeas_\dmeas}
+\newcommand{\cpush}{\ensuremath \imeas_\cmeas}
+\newcommand{\cpushsf}{\ensuremath \imeas_{\sfn}}
+
+% Disintegration
+\newcommand{\cmipt}{\cmeas_\ipt}
+\newcommand{\cmiptsf}{\cmeas_{\mathsf{\ipt}}}
+\newcommand{\cmiptsfn}{\cmeas_{\ipt}^\sfn}
+\newcommand{\ipre}{\ensuremath A}
+\newcommand{\isfnpre}{\ensuremath \mathsf{A}_\sfn}
+\newcommand{\asetj}{\ensuremath \mathsf{A_j}}
+
+
+% Lebesgue decomposition
+\newcommand{\cpushsing}{\ensuremath \cpush^\perp}
+\newcommand{\cpushac}{\ensuremath \cpush^\parallel}
+
+\newcommand{\pbary}{\ensuremath {{\rm Bary}}_\objp} % No idea why the
+                                % double {{}} is required, but
+                                % otherwise it pollutes everything
+                                % else with \rm
+
+\newcommand{\fbsymb}{\ensuremath F}
+\newcommand{\fbary}{\fbsymb_p}
+\newcommand{\fbarysf}{\mathsf{\fbsymb}_\objp^{\sfn}}
+\newcommand{\fbaryt}{\wt \fbsymb_p}
+\newcommand{\fbaryn}{\ensuremath \fbary^N}
+\newcommand{\fbarysing}{\ensuremath \fbary^\perp}
+\newcommand{\fbaryac}{\ensuremath \fbary^\parallel}
+
+\newcommand{\cpacdens}{\ensuremath \lambda}
+
+% Acronym
+\newcommand{\cwfacronym}{{\scshape cwf}}
+
+% Problem name wrapping
+\newcommand{\kikko}[1]{{\hspace{-.59375em}\raisebox{-.0675em}{〔}\hspace{-.0675em}#1\hspace{-.03125em}\raisebox{-.0675em}{〕}\hspace{-.225em}}}
+\newcommand{\cwf}{\kikko{\cwfacronym}}
+
+% Packing and Covering
+\DeclareMathOperator{\pack}{Pack}
+\DeclareMathOperator{\cov}{Cov}
+\newcommand{\packr}{\pack_r}
+\newcommand{\covr}{\cov_r}
+\newcommand{\npack}{\ms N^{\rm pack}}
+\newcommand{\ncov}{\ms N^{\rm cov}}
+\newcommand{\npackr}{\npack_r}
+\newcommand{\ncovr}{\ncov_r}
+
+
+
+%%% Important objects
+%
+% Convolution
+\newcommand{\convop}{\ensuremath \star}
+%
+% Interior of a set
+\DeclareMathOperator{\inter}{int}
+\newcommand{\topinterior}[1]{{#1}^\circ}
+%
+% Bump function
+\newcommand{\bump}{\ensuremath \eta}
+\newcommand{\bdelt}{\ensuremath \bump_\delta}
+\newcommand{\bthet}{\ensuremath \bump_\theta}
+\DeclareMathOperator{\smoothstep}{SmoothStep}
+\DeclareMathOperator{\smoothdip}{SmoothDip}
+
+% Mollifier
+\newcommand{\moll}{\ensuremath \varphi}
+\newcommand{\mthet}{\ensuremath \moll_\theta}
+
+%
+% Characteristic function
+\newcommand{\charfunc}{\ensuremath \chi}
+%
+% Perturbation
+\newcommand{\pert}{\ensuremath \xi}
+\newcommand{\pertx}{\pert_\dset}
+\newcommand{\perty}{\pert_\iset}
+\newcommand{\perteps}{\pert^\varepsilon}
+\newcommand{\pertepsx}{\pert_\dset^\varepsilon}
+\newcommand{\pertepsy}{\pert_\iset^\varepsilon}
+
+\newcommand{\edsuffix}[1]{#1_\delta^\varepsilon}
+\newcommand{\perted}{\edsuffix{\pert}}
+
+% Perturbation amplitude
+\newcommand{\pertamp}{\ensuremath a_\varepsilon}
+%
+% The whole enchilada
+\newcommand{\apeps}{\pertamp \perteps}
+%
+% Radius from the density theorem
+\newcommand{\densr}{\ensuremath r_\varepsilon}
+\newcommand{\deps}{\ensuremath \delta_\varepsilon}
+\newcommand{\bdeps}{\ensuremath B_{\deps}}
+\newcommand{\depsbump}{\bump_{\deps}}
+\newcommand{\repsbump}{\bump_{\densr}}
+%
+% The special things we get from the density argument
+\newcommand{\ind}{\ensuremath j}
+\newcommand{\indset}{\ensuremath J}
+\newcommand{\specind}{\ensuremath \ind_0}
+% Special vector
+\newcommand{\vspec}{\ensuremath v_{\specind}}
+\newcommand{\ispec}{\ensuremath \iset_{\specind}}
+\newcommand{\iptspec}{\ensuremath \ipt_{\specind}}
+\newcommand{\fddset}{\ensuremath V} % Fiber direction dense set
+\newcommand{\fibdir}{\ensuremath v}
+\newcommand{\fdspec}{\fibdir_{\specind}}
+\newcommand{\fibconst}{\ensuremath c}
+%
+% The argmin dpt thing
+\newcommand{\amdpt}{\ol \dpt}
+\newcommand{\amipt}{\ol \ipt}
+\newcommand{\amdpteps}{\amdpt_\varepsilon}
+\newcommand{\amipteps}{\amipt_\varepsilon}
+
+\newcommand{\amdptinf}{\amdpt_\infty}
+\newcommand{\amdptm}{\amdpt_M}
+\newcommand{\amcset}{\ol \cset}
+%
+% The integrand in the main proof
+\newcommand{\gfunc}{\ensuremath g}
+\newcommand{\geps}{\gfunc^\varepsilon}
+
+%
+
+% Convolved things
+\newcommand{\fdelt}{\ensuremath \fillmap^\delta}
+\newcommand{\idelt}{\ensuremath \iset^\delta}
+%
+% Medial axis
+\newcommand{\ambset}{\ensuremath \mc A}
+\newcommand{\ambf}{\ambset_{\fmap}}
+\newcommand{\ambsfn}{\ambset_\sfn}
+\newcommand{\medax}{\ensuremath M}
+\newcommand{\imedax}{\ensuremath \medax(\iset)}
+\newcommand{\medset}{\ensuremath E}
+\newcommand{\pe}{\pmap_{\medset}}
+\newcommand{\medpt}{\ensuremath v}
+
+%
+% Half spaces
+\newcommand{\halfpt}{\ensuremath \ipt_{\rm avg}}
+\newcommand{\halfdiff}{\ensuremath \ipt_{\rm diff}}
+\newcommand{\halfspace}{\ensuremath H_{\ipt_0, \ipt_1}}
+%
+% Polar cone
+\DeclareMathOperator*{\pcone}{PCone}
+\newcommand{\pcpt}{\ensuremath b}
+\newcommand{\pcset}{\ensuremath B}
+
+
+% Tangent cone stuff
+\newcommand{\tspace}[2]{T_{#1} #2} % tangent space
+\newcommand{\tangpt}{\ensuremath a}
+\newcommand{\tangset}{\ensuremath A}
+\newcommand{\taa}{\tspace{\tangpt}{\tangset}}
+\newcommand{\twbw}{\tspace{\cpt}{\partial \cset}}
+\newcommand{\tyy}{\tspace{\ipt}{\iset}}
+
+
+%
+% The set of admissible functions
+\newcommand{\admiss}{\ensuremath \ms F}
+% Constraint
+\DeclareMathOperator{\constraint}{Constraint}
+% Example:
+\DeclareMathOperator{\arclen}{length}
+%
+% The objective functional
+\newcommand{\objf}{\ensuremath \ms J}
+\newcommand{\objp}{\ensuremath p}
+\newcommand{\objq}{\ensuremath q}
+\newcommand{\objfp}{\objf_\objp}
+\newcommand{\objfpl}{\objf_\objp^\lambda}
+\newcommand{\objell}{\ensuremath J}
+\newcommand{\wassp}{\wass_\objp}
+\newcommand{\wpp}{\wass_\objp^\objp}
+\newcommand{\wass}{\ensuremath \mbb W}
+\newcommand{\otcost}{\ensuremath \mc T_c}
+
+%
+% The cost / constraint
+%
+\newcommand{\cost}{\ensuremath \ms C}
+\newcommand{\budg}{\ensuremath \ell}
+\newcommand{\budgmin}{\budg_{\rm min}}
+\newcommand{\bnc}{\budg_{\rm nc}}
+\newcommand{\budgtilde}{\ensuremath \wt \budg}
+\newcommand{\hbudg}{\widehat \budg}
+
+% Constraint ball
+%
+\newcommand{\cball}{\ms B}
+\newcommand{\bell}{\cball_\budg}
+\newcommand{\cflb}{\set{\cost(\fmap) \leq \budg}}
+\newcommand{\cfl}[2][]{\ensuremath \set[#1]{\cost(\fmap) \leq {#2}}}
+
+
+% Objective ball
+\newcommand{\objval}{\lambda}
+\newcommand{\objmin}{\objval_{0}}
+\newcommand{\objint}{\bp{\objval, 0}}
+\newcommand{\oball}{\ms A}
+\newcommand{\oset}{\oball_\objval}
+\newcommand{\budgo}{\budg_\objval}
+\newcommand{\fobj}{\fmap_\objval}
+
+% Lebesgue measure
+\newcommand{\leb}{\ensuremath \ms L}
+\newcommand{\lebc}{\ensuremath \leb^\cdim}
+\newcommand{\lebd}{\ensuremath \leb^\ddim}
+\newcommand{\haus}{\ensuremath \mc H}
+\newcommand{\hdim}{\ensuremath \dim_{\rm H}}
+
+
+%
+% Degenerate points
+\DeclareMathOperator{\degen}{Degen}
+%
+% Barycenter Field
+\newcommand{\bfield}{F_{\rm bary}}
+
+
+% The sets in the \unbal(\fmap) = \varnothing example
+\newcommand{\conecol}[1]{{\color{green!40!blue!60!white}#1}}
+\newcommand{\ctwocol}[1]{{\color{blue!70!white}#1}}
+\newcommand{\cthreecol}[1]{{\color{orange}#1}}
+\newcommand{\cfourcol}[1]{{\color{red}#1}}
+\newcommand{\cfivecol}[1]{{\color{gray}#1}}
+\newcommand{\cone}{\conecol{\cset_1}}
+\newcommand{\ctwo}{\ctwocol{\cset_2}}
+\newcommand{\cthree}{\cthreecol{\cset_3}}
+\newcommand{\cfour}{\cfourcol{\cset_4}}
+\newcommand{\cfive}{\cfivecol{\cset_5}}
+
+% The integrand of the cost function distance
+\newcommand{\ddiff}{\Delta J}
+\newcommand{\ddiffed}{\edsuffix{\ddiff}}
+
+%
+% Unbalanced points
+\DeclareMathOperator{\unbal}{Unbal}
+\DeclareMathOperator{\unbalx}{\unbal_\dset}
+\DeclareMathOperator{\unbaly}{\unbal_\iset}
+
+% Disks
+% Closed disk
+\newcommand{\cdisk}[2]{D_{#1}(\RR^{#2})}
+%
+% Cardinality
+\DeclareMathOperator{\card}{card}
+
+
+%%% Stuff for particular proofs
+%
+% Adding a spike
+\newcommand{\spiker}{\ensuremath \delta}
+% (d)istance from (s)pike (b)all to (b)oun(d)ar(y)
+\newcommand{\dsbbdy}{\ensuremath \delta_0}
+\newcommand{\smoothr}{\ensuremath \delta_1}
+
+% Extending past boundary
+\newcommand{\slen}{\ensuremath \delta} % shink length
+\newcommand{\sfac}{\ensuremath (1 - \slen)}
+\newcommand{\invsfac}{\ensuremath \frac{1}{1 - \slen}}
+
+
+\newcommand{\nnnumlayers}{L}
+\newcommand{\nnlayerindex}{\ell}
+\newcommand{\nnffnet}{h}
+\newcommand{\nnweight}{A}
+\newcommand{\nnbias}{b}
+\newcommand{\nnlatentdim}{d}
+\newcommand{\nnposencoder}{\gamma}
+\newcommand{\nnnonlin}{\sigma}
+\newcommand{\nnbsize}{b}
+\newcommand{\nncand}{x'}
+\newcommand{\nnloss}{\mathcal{L}}
+\newcommand{\nnlossobj}{\mathcal{L}_{\mathrm{obj}}}
+\newcommand{\nnlosscost}{\mathcal{L}_{\mathrm{cost}}}
+\newcommand{\nnlatent}{x}
+\newcommand{\nnregparam}{\lambda}
+\newcommand{\nnwdparam}{\lambda_{\mathrm{wd}}}
+
+
+%%% Formatting
+%
+% Cleverref configuration for special environments
+
+% Boxes and stuff
+% crossed seven
+\newcommand{\cseven}{\bgroup% in case box 0 being used
+  \sbox0{7}\usebox0\llap{\rule[.5\ht0]{.6\wd0}{.1\ht0}\rule{.15\wd0}{0pt}}
+\egroup}
+
+% The grayed out middle step color
+\newcommand{\midgray}{black!30!white}
+
+\newtcolorbox{defbox}{
+  enhanced,
+  sharp corners=all,
+  colback=white,
+  colframe=white,
+  % grow to left by=-.25em,%   equivalent to negative mdframed 'leftmargin'
+  % grow to right by=-.25em,%   equivalent to negative mdframed 'leftmargin'
+  toprule=0pt,
+  bottomrule=-1pt,
+  leftrule=-6pt,
+  rightrule=-6pt,
+  overlay={
+    \def\cornerlen{.75cm}
+    \def\cornerwidth{.5pt}
+
+    \fill[brown!10!white] (frame.north west) rectangle (frame.south east);
+
+    \draw[line width=\cornerwidth] (frame.north west) -- ++(\cornerlen,0cm);
+    \draw[line width=\cornerwidth] (frame.north west) -- ++(0cm,-\cornerlen);
+    \draw[line width=\cornerwidth] (frame.south east) -- ++(-\cornerlen,0cm);
+    \draw[line width=\cornerwidth] (frame.south east) -- ++(0cm,\cornerlen);
+  }
+}
+
+% notation box
+\newtcolorbox{notbox}{
+  enhanced,
+  sharp corners=all,
+  colback=white,
+  colframe=white,
+  grow to left by=-0em,%   equivalent to negative mdframed 'leftmargin'
+  grow to right by=-0em,%   equivalent to negative mdframed 'leftmargin'
+  toprule=0pt,
+  bottomrule=-1pt,
+  leftrule=-6pt,
+  rightrule=-6pt,
+  overlay={
+    \def\cornerlen{.25cm}
+    \def\cornerwidth{.5pt}
+
+    % extra buffer
+    \def\exbuff{0cm}
+
+    % \fill[black!00!white] ($(frame.north west) + (\exbuff, -\exbuff)$)
+    % rectangle ($(frame.south east) + (-\exbuff, \exbuff)$);
+
+    \coordinate (nwe) at ($(frame.north west) + (\cornerlen, 0cm)$);
+    \coordinate (nws) at ($(frame.north west) + (0, -\cornerlen)$);
+
+    \coordinate (swe) at ($(frame.south west) + (\cornerlen, 0cm)$);
+    \coordinate (swn) at ($(frame.south west) + (0, \cornerlen)$);
+
+    \coordinate (new) at ($(frame.north east) + (-\cornerlen, 0cm)$);
+    \coordinate (nes) at ($(frame.north east) + (0, -\cornerlen)$);
+
+    \coordinate (sew) at ($(frame.south east) + (-\cornerlen, 0cm)$);
+    \coordinate (sen) at ($(frame.south east) + (0, \cornerlen)$);
+
+    \draw[line width=\cornerwidth/2, gray!50!white] (frame.north west)
+    rectangle (frame.south east);
+
+    \draw[line width=\cornerwidth]
+    (nwe) --
+    (frame.north west) --
+    (nws);
+
+    \draw[line width=\cornerwidth]
+    (new) --
+    (frame.north east) --
+    (nes);
+
+    \draw[line width=\cornerwidth]
+    (swn) --
+    (frame.south west) --
+    (swe);
+
+    \draw[line width=\cornerwidth]
+    (sew) --
+    (frame.south east) --
+    (sen);
+
+
+
+
+    % ($(frame.north west) + (\cornerlen,0cm)$) --
+    % (frame.north west) --
+    % (frame.south west) --
+    % ($(frame.south west) + (\cornerlen,0cm)$)
+
+    % --
+    % ++(0cm, -\cornerlen) --
+    % ++(\exbuff/3, 0cm) --
+    % ++(0cm, \cornerlen - \exbuff/3) --
+    % ++(\cornerlen - \exbuff/3, 0cm) --
+    % ++(0cm, \exbuff/3)
+
+
+
+  }
+}
+
+
+
+
+\newenvironment{boxedremark}[1][]{\begin{notbox}\begin{remark}[#1] \small}{\end{remark}\end{notbox}}
+
+\newcommand{\highlight}[2][yellow]{\mathchoice%
+  {\colorbox{#1}{$\displaystyle #2$}}%
+  {\colorbox{#1}{$\textstyle#2$}}%
+  {\colorbox{#1}{$\scriptstyle#2$}}%
+  {\colorbox{#1}{$\scriptscriptstyle#2$}}}
+
+\theoremstyle{definition}
+\newtheorem{question}{Question}
+\newtheorem{counterexample}[theorem]{Counterexample}
+
+\newenvironment{boxedq}[1][]{\begin{notbox}\begin{question}[#1]}{\end{question}\end{notbox}}
+
+
+
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: monotonicity.tex
+%%% End:
